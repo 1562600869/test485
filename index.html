@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG 地图编辑器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="toolbar">
+            <div class="toolbar-left">
+                <h1 class="title">🗺️ RPG 地图编辑器</h1>
+            </div>
+            <div class="toolbar-center">
+                <div class="terrain-picker" id="terrainPicker">
+                    <button class="terrain-btn active" data-terrain="grass" title="草地">
+                        <span class="terrain-preview grass"></span>
+                        <span class="terrain-label">草地</span>
+                    </button>
+                    <button class="terrain-btn" data-terrain="water" title="水">
+                        <span class="terrain-preview water"></span>
+                        <span class="terrain-label">水</span>
+                    </button>
+                    <button class="terrain-btn" data-terrain="mountain" title="山">
+                        <span class="terrain-preview mountain"></span>
+                        <span class="terrain-label">山</span>
+                    </button>
+                    <button class="terrain-btn" data-terrain="forest" title="森林">
+                        <span class="terrain-preview forest"></span>
+                        <span class="terrain-label">森林</span>
+                    </button>
+                    <button class="terrain-btn" data-terrain="road" title="道路">
+                        <span class="terrain-preview road"></span>
+                        <span class="terrain-label">道路</span>
+                    </button>
+                    <button class="terrain-btn" data-terrain="empty" title="擦除">
+                        <span class="terrain-preview empty"></span>
+                        <span class="terrain-label">擦除</span>
+                    </button>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button class="action-btn" id="undoBtn" title="撤销 (Ctrl+Z)">↶ 撤销</button>
+                <button class="action-btn" id="redoBtn" title="重做 (Ctrl+Y)">↷ 重做</button>
+                <button class="action-btn" id="clearBtn" title="清空当前图层">🗑️ 清空</button>
+                <button class="action-btn primary" id="exportBtn" title="导出JSON">💾 导出</button>
+                <button class="action-btn primary" id="importBtn" title="导入JSON">📂 导入</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="panel">
+                    <h3>⚙️ 地图设置</h3>
+                    <div class="setting-row">
+                        <label>宽度 (格子):</label>
+                        <input type="number" id="mapWidth" min="10" max="50" value="20">
+                    </div>
+                    <div class="setting-row">
+                        <label>高度 (格子):</label>
+                        <input type="number" id="mapHeight" min="10" max="50" value="15">
+                    </div>
+                    <div class="setting-row">
+                        <label>格子大小 (px):</label>
+                        <input type="number" id="tileSize" min="16" max="64" value="32" step="8">
+                    </div>
+                    <div class="setting-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="showGrid" checked>
+                            显示网格线
+                        </label>
+                    </div>
+                    <button class="action-btn full-width" id="applySizeBtn">应用尺寸</button>
+                </div>
+
+                <div class="panel">
+                    <h3>📚 图层管理</h3>
+                    <div id="layerList" class="layer-list">
+                    </div>
+                    <button class="action-btn full-width" id="addLayerBtn">+ 添加图层</button>
+                </div>
+
+                <div class="panel">
+                    <h3>ℹ️ 使用说明</h3>
+                    <ul class="help-list">
+                        <li>左键点击/拖拽绘制</li>
+                        <li>右键拖拽快速擦除</li>
+                        <li>Ctrl+Z 撤销</li>
+                        <li>Ctrl+Y 重做</li>
+                        <li>滚轮缩放画布</li>
+                        <li>空格+拖拽平移画布</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="canvas-container" id="canvasContainer">
+                <canvas id="mainCanvas"></canvas>
+                <div class="minimap" id="minimapContainer">
+                    <div class="minimap-title">小地图</div>
+                    <canvas id="minimapCanvas"></canvas>
+                </div>
+            </main>
+        </div>
+
+        <footer class="status-bar">
+            <span id="statusInfo">地图: 20 × 15 | 当前: 地面层 | 格子: (0, 0)</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
